@@ -1,0 +1,1335 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BNI AQUA 新人メンター卒業試験アプリ</title>
+  <style>
+    :root {
+      --red: #c8102e;
+      --red-dark: #99001d;
+      --ink: #181818;
+      --muted: #666;
+      --line: #dedede;
+      --paper: #fff;
+      --soft: #f6f6f6;
+      --pass: #147a4a;
+      --warn: #b36b00;
+      --bad: #a51414;
+      --blue: #245a9c;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", "YuGothic", "Noto Sans JP", sans-serif;
+      color: var(--ink);
+      background: #f2f2f2;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+
+    .app-header {
+      background: var(--paper);
+      border-top: 8px solid var(--red);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 24px 24px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 20px;
+      align-items: end;
+    }
+
+    .eyebrow {
+      color: var(--red);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(24px, 4vw, 40px);
+      line-height: 1.22;
+      letter-spacing: 0;
+    }
+
+    .header-note {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .score-card {
+      min-width: 220px;
+      border: 1px solid var(--line);
+      background: var(--soft);
+      padding: 14px 16px;
+      display: grid;
+      gap: 4px;
+    }
+
+    .score-card b {
+      font-size: 28px;
+      line-height: 1.1;
+    }
+
+    .score-card span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .topbar {
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 10px 24px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      overflow-x: auto;
+    }
+
+    .nav-btn, .action-btn {
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink);
+      min-height: 38px;
+      padding: 8px 13px;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .nav-btn.active {
+      background: var(--red);
+      border-color: var(--red);
+      color: #fff;
+    }
+
+    .action-btn.primary {
+      background: var(--red);
+      border-color: var(--red);
+      color: #fff;
+    }
+
+    .action-btn.ghost {
+      background: var(--soft);
+    }
+
+    .layout {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .layout > *, .header-inner > * {
+      min-width: 0;
+    }
+
+    .panel, .side-panel {
+      background: var(--paper);
+      border: 1px solid var(--line);
+    }
+
+    .panel-head {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .panel-head h2 {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.4;
+      letter-spacing: 0;
+    }
+
+    .small {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .identity {
+      display: grid;
+      grid-template-columns: 1fr 180px;
+      gap: 12px;
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--line);
+      background: #fbfbfb;
+    }
+
+    label.field {
+      display: grid;
+      gap: 5px;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    input[type="text"], input[type="date"] {
+      width: 100%;
+      border: 1px solid var(--line);
+      padding: 10px 11px;
+      min-height: 42px;
+      background: #fff;
+      color: var(--ink);
+    }
+
+    .questions {
+      display: grid;
+      gap: 1px;
+      background: var(--line);
+    }
+
+    .question {
+      background: var(--paper);
+      padding: 18px 20px 20px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .q-top {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 10px;
+      align-items: start;
+    }
+
+    .q-num {
+      min-width: 50px;
+      color: var(--red);
+      font-weight: 900;
+      font-size: 13px;
+      padding-top: 2px;
+    }
+
+    .q-title {
+      margin: 0;
+      font-weight: 800;
+      line-height: 1.65;
+      overflow-wrap: anywhere;
+    }
+
+    .status-pill {
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      min-width: 56px;
+      text-align: center;
+    }
+
+    .status-pill.correct {
+      color: var(--pass);
+      border-color: #b8ddcb;
+      background: #eef9f3;
+    }
+
+    .status-pill.wrong {
+      color: var(--bad);
+      border-color: #efc2c2;
+      background: #fff2f2;
+    }
+
+    .options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .option {
+      border: 1px solid var(--line);
+      background: #fff;
+      display: grid;
+      grid-template-columns: 34px 1fr;
+      min-height: 52px;
+      align-items: stretch;
+    }
+
+    .option input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .option-key {
+      display: grid;
+      place-items: center;
+      background: var(--soft);
+      border-right: 1px solid var(--line);
+      font-weight: 900;
+      color: var(--muted);
+    }
+
+    .option-text {
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .option:has(input:checked) {
+      border-color: var(--red);
+      box-shadow: inset 0 0 0 2px var(--red);
+    }
+
+    .option:has(input:checked) .option-key {
+      background: var(--red);
+      color: #fff;
+      border-color: var(--red);
+    }
+
+    .explain {
+      display: none;
+      border-left: 4px solid var(--line);
+      background: #fafafa;
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .explain.open { display: block; }
+
+    .side {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .side-panel {
+      padding: 16px;
+    }
+
+    .side-panel h3 {
+      margin: 0 0 12px;
+      font-size: 15px;
+    }
+
+    .meter {
+      height: 12px;
+      background: var(--soft);
+      border: 1px solid var(--line);
+      overflow: hidden;
+      margin: 10px 0 12px;
+    }
+
+    .meter-fill {
+      height: 100%;
+      width: 0;
+      background: var(--red);
+      transition: width .2s ease;
+    }
+
+    .result {
+      display: grid;
+      gap: 5px;
+      font-size: 13px;
+    }
+
+    .result strong {
+      font-size: 22px;
+      line-height: 1.2;
+    }
+
+    .result .pass { color: var(--pass); }
+    .result .retry { color: var(--warn); }
+
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .mini {
+      border: 1px solid var(--line);
+      background: #fff;
+      height: 36px;
+      min-width: 0;
+      padding: 0;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--muted);
+    }
+
+    .mini.answered {
+      border-color: var(--blue);
+      color: var(--blue);
+      background: #f2f7ff;
+    }
+
+    .mini.correct {
+      border-color: var(--pass);
+      color: var(--pass);
+      background: #eef9f3;
+    }
+
+    .mini.wrong {
+      border-color: var(--bad);
+      color: var(--bad);
+      background: #fff2f2;
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .actions .wide {
+      grid-column: 1 / -1;
+    }
+
+    .reference {
+      display: grid;
+      gap: 10px;
+    }
+
+    .reference a {
+      color: var(--red);
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .page-preview {
+      border: 1px solid var(--line);
+      background: #fff;
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .review-list {
+      display: grid;
+      gap: 10px;
+      margin: 12px 0 0;
+      font-size: 13px;
+    }
+
+    .review-item {
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, #fff7f8 0%, #ffffff 52%);
+      padding: 24px;
+    }
+
+    .review-item b {
+      display: block;
+      color: var(--red);
+      margin-bottom: 3px;
+    }
+
+    .result-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 20px;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 18px;
+      margin-bottom: 18px;
+    }
+
+    .result-kicker {
+      color: var(--red);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: .08em;
+      margin-bottom: 4px;
+    }
+
+    .result-score {
+      font-size: clamp(42px, 8vw, 72px);
+      font-weight: 900;
+      line-height: 1;
+      color: var(--ink);
+    }
+
+    .result-badge {
+      min-width: 130px;
+      text-align: center;
+      border: 2px solid currentColor;
+      padding: 12px 18px;
+      font-weight: 900;
+      font-size: 22px;
+    }
+
+    .result-badge.pass { color: var(--pass); background: #eef9f3; }
+    .result-badge.retry { color: var(--warn); background: #fff8ed; }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .result-cell {
+      background: var(--soft);
+      border: 1px solid var(--line);
+      padding: 12px;
+      min-height: 76px;
+    }
+
+    .result-cell span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .result-cell strong {
+      display: block;
+      font-size: 18px;
+      line-height: 1.45;
+      overflow-wrap: anywhere;
+    }
+
+    .wrong-box {
+      border-left: 5px solid var(--red);
+      background: #fff6f7;
+      padding: 14px 16px;
+    }
+
+    .wrong-box span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .wrong-box strong {
+      color: var(--red);
+      font-size: 18px;
+    }
+
+    .screen-reader {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (max-width: 940px) {
+      .header-inner, .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .score-card {
+        min-width: 0;
+      }
+
+      .side {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .header-inner, .layout, .topbar-inner {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+
+      h1, .header-note {
+        overflow-wrap: anywhere;
+      }
+
+      .header-note {
+        max-width: 28em;
+      }
+
+      .panel, .side, .side-panel {
+        width: 100%;
+        min-width: 0;
+      }
+
+      .identity, .options, .q-top {
+        grid-template-columns: 1fr;
+      }
+
+      .mini-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .actions {
+        grid-template-columns: 1fr;
+      }
+
+      .result-hero, .result-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .result-badge {
+        justify-self: start;
+      }
+
+      .q-num {
+        min-width: 0;
+      }
+
+      .status-pill {
+        justify-self: start;
+      }
+    }
+
+    @media print {
+      body { background: #fff; }
+      .topbar, .reference, .actions, .page-preview { display: none !important; }
+      .layout { display: block; max-width: none; padding: 0; }
+      .side { position: static; }
+      .panel, .side-panel { border: 0; }
+      .question { break-inside: avoid; }
+      .explain.open { display: block; }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div>
+        <div class="eyebrow">BNI AQUA Chapter</div>
+        <h1>新人メンター卒業試験</h1>
+        <p class="header-note">全20問。すべて回答したら、最後に採点してください。</p>
+      </div>
+      <div class="score-card" aria-live="polite">
+        <span>現在の回答状況</span>
+        <b><span id="answeredCount">0</span>/20</b>
+        <span id="scoreHeadline">採点前</span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="topbar" aria-label="画面切替">
+    <div class="topbar-inner">
+      <button class="nav-btn active" type="button" data-view="exam">試験</button>
+      <button class="action-btn primary" type="button" id="gradeTop">採点する</button>
+      <button class="action-btn ghost" type="button" id="downloadImageTop">結果画像保存</button>
+    </div>
+  </nav>
+
+  <main class="layout">
+    <section class="panel view" id="view-exam">
+      <div class="panel-head">
+        <div>
+          <h2>回答入力</h2>
+          <div class="small">各問いについて、最も適切なものを1つ選択してください。</div>
+        </div>
+      </div>
+      <div class="identity">
+        <label class="field">氏名
+          <input type="text" id="studentName" autocomplete="name" placeholder="氏名を入力">
+        </label>
+        <label class="field">実施日
+          <input type="date" id="examDate">
+        </label>
+      </div>
+      <div class="questions" id="questions"></div>
+    </section>
+
+    <aside class="side">
+      <section class="side-panel">
+        <h3>回答状況</h3>
+        <div class="meter" aria-hidden="true"><div class="meter-fill" id="meterFill"></div></div>
+        <div class="result">
+          <span>回答済み <b id="answeredSide">0</b> 問</span>
+          <span>未回答 <b id="remainingSide">20</b> 問</span>
+          <strong id="resultText">採点前</strong>
+          <span id="resultNote" class="small">合格基準は16問以上です。</span>
+        </div>
+      </section>
+
+      <section class="side-panel">
+        <h3>問題へ移動</h3>
+        <div class="mini-grid" id="miniGrid"></div>
+      </section>
+
+      <section class="side-panel">
+        <h3>操作</h3>
+        <div class="actions">
+          <button class="action-btn primary wide" type="button" id="gradeSide">採点する</button>
+          <button class="action-btn ghost wide" type="button" id="downloadImageSide">結果画像を保存</button>
+          <button class="action-btn ghost wide" type="button" id="clearSide">最初からやり直す</button>
+        </div>
+      </section>
+    </aside>
+
+    <section class="panel" id="resultSection">
+      <div class="panel-head">
+        <div>
+          <h2>試験結果</h2>
+          <div class="small">点数と、間違えた問題番号だけを表示します。正解は表示されません。</div>
+        </div>
+      </div>
+      <div class="question">
+        <div id="reviewEmpty" class="small">まだ採点されていません。「採点する」を押すと結果が表示されます。</div>
+        <div class="review-list" id="reviewList"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const PASS_SCORE = 16;
+    const STORAGE_KEY = "bni-aqua-mentor-exam-v1";
+    const DRIVE_SUBMIT_ENDPOINT = "https://script.google.com/macros/s/AKfycbw6_JeIHIjTV-JKTqOH8H88r8Hk_SMuY-mAqDmECiX3OyBXzvEzN5AfULKtUd1xECS0EQ/exec";
+    const HIDE_RESULT_WHEN_DRIVE_ENABLED = true;
+
+    const questions = [
+      {
+        id: 1,
+        text: "BNIの定例会は、全世界共通で何項目のアジェンダで進行しますか？",
+        options: { A: "12項目", B: "16項目", C: "24項目", D: "30項目" },
+        answer: "C",
+        explanation: "BNIの定例会は24項目のアジェンダで進行します。"
+      },
+      {
+        id: 2,
+        text: "VCPプロセスの正しい順番はどれですか？",
+        options: { A: "Visibility -> Credibility -> Profitability", B: "Value -> Connection -> Profit", C: "Vision -> Contribution -> Performance", D: "Visit -> Commit -> Present" },
+        answer: "A",
+        explanation: "VCPはVisibility、Credibility、Profitabilityの順に信頼と成果を育てる考え方です。"
+      },
+      {
+        id: 3,
+        text: "ウィークリープレゼンテーションとして適切なのはどれですか？",
+        options: { A: "毎回同じ内容を5分間話す", B: "30秒で、紹介してほしい人物像を具体的に伝える", C: "自社の売上だけを発表する", D: "リファーラル依頼はしない" },
+        answer: "B",
+        explanation: "短い時間で、紹介してほしい相手像を具体的に伝えることが重要です。"
+      },
+      {
+        id: 4,
+        text: "PALMSにおける「S」の意味はどれですか？",
+        options: { A: "スピーカー", B: "早退", C: "代理出席", D: "停止" },
+        answer: "C",
+        explanation: "PALMSのSはSubstitute、代理出席を指します。"
+      },
+      {
+        id: 5,
+        text: "メンバー・トラフィックライトで「グレー」が示す状態はどれですか？",
+        options: { A: "良好なパフォーマンス", B: "要サポート", C: "改善余地あり", D: "新メンバー" },
+        answer: "D",
+        explanation: "グレーは新メンバーの状態を示します。"
+      },
+      {
+        id: 6,
+        text: "AQUAのルールでは、直近6か月で何回目の欠席から規定違反となりますか？",
+        options: { A: "3回目", B: "4回目", C: "5回目", D: "規定はない" },
+        answer: "B",
+        explanation: "AQUAルールでは直近6か月で4回目の欠席から規定違反となります。"
+      },
+      {
+        id: 7,
+        text: "医療欠席として認められる条件として正しいものはどれですか？",
+        options: { A: "申請不要で最大3日間", B: "メンバーシップ委員会の事前承認により最大8週間", C: "本人申告だけで無期限", D: "プレジデントの口頭承認で最大3か月" },
+        answer: "B",
+        explanation: "医療欠席はメンバーシップ委員会の事前承認により、最大8週間まで認められます。"
+      },
+      {
+        id: 8,
+        text: "「リード」と「リファーラル」の違いとして正しいものはどれですか？",
+        options: { A: "リファーラルは単なる情報提供である", B: "リードは必ず成約している案件である", C: "リファーラルは相手を実際に橋渡しし、連絡を期待している状態である", D: "両者に違いはない" },
+        answer: "C",
+        explanation: "リファーラルは単なる情報ではなく、相手との橋渡しがある状態です。"
+      },
+      {
+        id: 9,
+        text: "AQUAにおける毎週のリファーラル発表の最低目安は何件ですか？",
+        options: { A: "0件", B: "1件", C: "2件", D: "3件" },
+        answer: "B",
+        explanation: "毎週のリファーラル発表は最低1件が目安です。"
+      },
+      {
+        id: 10,
+        text: "CEUスコアがグリーンとなる目安は、期間中何ポイント以上ですか？",
+        options: { A: "10pt", B: "15pt", C: "20pt", D: "30pt" },
+        answer: "C",
+        explanation: "CEUスコアがグリーンとなる目安は20ポイント以上です。"
+      },
+      {
+        id: 11,
+        text: "GAINSシートを主に使う目的はどれですか？",
+        options: { A: "会費を計算するため", B: "スピーカー順を決めるため", C: "1to1で相互理解を深めるため", D: "ビジターを登録するため" },
+        answer: "C",
+        explanation: "GAINSシートは1to1で相互理解を深めるために使います。"
+      },
+      {
+        id: 12,
+        text: "BNIコネクトの主な用途として正しいものはどれですか？",
+        options: { A: "トレーニング動画の受講", B: "出席・1to1・リファーラル・TYFCBなどの活動記録", C: "チャプターの雑談グループ", D: "会費の返金申請" },
+        answer: "B",
+        explanation: "BNIコネクトは出席、1to1、リファーラル、TYFCBなどの活動記録に使います。"
+      },
+      {
+        id: 13,
+        text: "MSP2.0やMSアドオンなどのトレーニングを受講する主な場所はどれですか？",
+        options: { A: "BNI Business Builder", B: "BNIコネクト", C: "AQUA公式LINE", D: "ビジター申込フォーム" },
+        answer: "A",
+        explanation: "MSP2.0やMSアドオンはBNI Business Builderで受講します。"
+      },
+      {
+        id: 14,
+        text: "略歴シートの活用方法として正しいものはどれですか？",
+        options: { A: "PALMSの出席記録に使う", B: "CEUポイントの申請に使う", C: "代理出席者の登録に使う", D: "メインプレゼン前のT-UP作成に使う" },
+        answer: "D",
+        explanation: "略歴シートはメインプレゼン前のT-UP作成に活用します。"
+      },
+      {
+        id: 15,
+        text: "メインプレゼンテーションを担当するために必要な条件はどれですか？",
+        options: { A: "1to1を1回行う", B: "MSP2.0とMSアドオンを修了する", C: "ゴールドクラブに認定される", D: "入会から3か月経過する" },
+        answer: "B",
+        explanation: "メインプレゼン担当にはMSP2.0とMSアドオンの修了が必要です。"
+      },
+      {
+        id: 16,
+        text: "MSP2.0の期限として正しいものはどれですか？",
+        options: { A: "入会後14日以内に開始し、30日以内に完了", B: "入会後30日以内に開始し、60日以内に完了", C: "入会後60日以内に開始し、90日以内に完了", D: "更新前に受講すればよい" },
+        answer: "B",
+        explanation: "MSP2.0は入会後30日以内に開始し、60日以内に完了します。"
+      },
+      {
+        id: 17,
+        text: "MSアドオンは、入会後いつまでに受講する必要がありますか？",
+        options: { A: "7日以内", B: "30日以内", C: "60日以内", D: "1年以内" },
+        answer: "B",
+        explanation: "MSアドオンは入会後30日以内に受講します。"
+      },
+      {
+        id: 18,
+        text: "ビジターは、原則として定例会を何回まで見学できますか？",
+        options: { A: "1回", B: "2回", C: "3回", D: "制限なし" },
+        answer: "B",
+        explanation: "ビジターの見学は原則2回までです。"
+      },
+      {
+        id: 19,
+        text: "パスポートプログラムのトピックメンターとの1to1は、どのように進めますか？",
+        options: { A: "メンター#1から順番に進める", B: "好きなメンター1名だけでよい", C: "#10から逆順に進める", D: "全員同日に実施する" },
+        answer: "A",
+        explanation: "パスポートプログラムはメンター#1から順番に進めます。"
+      },
+      {
+        id: 20,
+        text: "パスポートプログラムのメンター#9のテーマはどれですか？",
+        options: { A: "BNIコネクトのプロフィール登録", B: "ゴールドクラブの認定基準", C: "ビジターホストを1日体験する", D: "トレーニングカレンダーの確認" },
+        answer: "C",
+        explanation: "メンター#9のテーマはビジターホストを1日体験することです。"
+      }
+    ];
+
+    let state = {
+      name: "",
+      date: new Date().toISOString().slice(0, 10),
+      answers: {},
+      graded: false
+    };
+
+    const els = {
+      questions: document.getElementById("questions"),
+      miniGrid: document.getElementById("miniGrid"),
+      answeredCount: document.getElementById("answeredCount"),
+      scoreHeadline: document.getElementById("scoreHeadline"),
+      answeredSide: document.getElementById("answeredSide"),
+      remainingSide: document.getElementById("remainingSide"),
+      resultText: document.getElementById("resultText"),
+      resultNote: document.getElementById("resultNote"),
+      meterFill: document.getElementById("meterFill"),
+      reviewEmpty: document.getElementById("reviewEmpty"),
+      reviewList: document.getElementById("reviewList"),
+      name: document.getElementById("studentName"),
+      date: document.getElementById("examDate")
+    };
+
+    function loadState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (saved && typeof saved === "object") {
+          state = { ...state, ...saved, answers: saved.answers || {} };
+        }
+      } catch {
+        localStorage.removeItem(STORAGE_KEY);
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function renderQuestions() {
+      els.questions.innerHTML = questions.map(q => {
+        const optionHtml = Object.entries(q.options).map(([key, label]) => `
+          <label class="option" data-q="${q.id}" data-key="${key}">
+            <input type="radio" name="q${q.id}" value="${key}" ${state.answers[q.id] === key ? "checked" : ""}>
+            <span class="option-key">${key}</span>
+            <span class="option-text">${label}</span>
+          </label>
+        `).join("");
+
+        return `
+          <article class="question" id="q${q.id}">
+            <div class="q-top">
+              <div class="q-num">第${q.id}問</div>
+              <p class="q-title">${q.text}</p>
+              <div class="status-pill" id="status-${q.id}">未回答</div>
+            </div>
+            <div class="options">${optionHtml}</div>
+            <div class="explain" id="explain-${q.id}"></div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderMiniGrid() {
+      els.miniGrid.innerHTML = questions.map(q => `
+        <button type="button" class="mini" data-jump="${q.id}" aria-label="第${q.id}問へ移動">${q.id}</button>
+      `).join("");
+    }
+
+    function getScore() {
+      return questions.reduce((sum, q) => sum + (state.answers[q.id] === q.answer ? 1 : 0), 0);
+    }
+
+    function getWrongQuestions() {
+      if (!state.graded) return [];
+      return questions.filter(q => state.answers[q.id] !== q.answer);
+    }
+
+    function isDriveSubmitEnabled() {
+      return DRIVE_SUBMIT_ENDPOINT.trim().startsWith("https://");
+    }
+
+    function shouldHideResult() {
+      return isDriveSubmitEnabled() && HIDE_RESULT_WHEN_DRIVE_ENABLED;
+    }
+
+    function getWrongNumberText() {
+      const wrong = getWrongQuestions();
+      if (wrong.length === 0) return "なし";
+      return wrong.map(q => `第${q.id}問`).join("、");
+    }
+
+    function getWrongNumberCompactText() {
+      const wrong = getWrongQuestions();
+      if (wrong.length === 0) return "なし";
+      return wrong.map(q => String(q.id)).join(", ");
+    }
+
+    function updateStatus() {
+      const answered = questions.filter(q => state.answers[q.id]).length;
+      const score = getScore();
+      const percentage = Math.round((answered / questions.length) * 100);
+
+      els.answeredCount.textContent = answered;
+      els.answeredSide.textContent = answered;
+      els.remainingSide.textContent = questions.length - answered;
+      els.meterFill.style.width = `${percentage}%`;
+
+      if (state.graded) {
+        const passed = score >= PASS_SCORE;
+        if (shouldHideResult()) {
+          els.scoreHeadline.textContent = "提出完了";
+          els.resultText.textContent = "提出完了";
+          els.resultText.className = "pass";
+          els.resultNote.textContent = "結果は管理用Google Driveへ保存されます。";
+        } else {
+          els.scoreHeadline.textContent = `${score}/20点 ${passed ? "合格" : "再受験"}`;
+          els.resultText.textContent = `${score}/20点 ${passed ? "合格" : "再受験"}`;
+          els.resultText.className = passed ? "pass" : "retry";
+          els.resultNote.textContent = passed ? "合格基準をクリアしています。" : `あと${PASS_SCORE - score}問で合格基準です。`;
+        }
+      } else {
+        els.scoreHeadline.textContent = "採点前";
+        els.resultText.textContent = "採点前";
+        els.resultText.className = "";
+        els.resultNote.textContent = "合格基準は16問以上です。";
+      }
+
+      questions.forEach(q => {
+        const selected = state.answers[q.id];
+        const status = document.getElementById(`status-${q.id}`);
+        const explain = document.getElementById(`explain-${q.id}`);
+        const mini = document.querySelector(`[data-jump="${q.id}"]`);
+        mini.className = "mini";
+        if (selected) mini.classList.add("answered");
+
+        if (!selected) {
+          status.textContent = "未回答";
+          status.className = "status-pill";
+          explain.classList.remove("open");
+          explain.textContent = "";
+          return;
+        }
+
+        if (!state.graded) {
+          status.textContent = "回答済";
+          status.className = "status-pill";
+          explain.classList.remove("open");
+          explain.textContent = "";
+          return;
+        }
+
+        if (shouldHideResult()) {
+          status.textContent = "提出済";
+          status.className = "status-pill";
+          explain.classList.remove("open");
+          explain.textContent = "";
+          return;
+        }
+
+        const isWrong = selected !== q.answer;
+        status.textContent = isWrong ? "間違い" : "採点済";
+        status.className = `status-pill ${isWrong ? "wrong" : ""}`;
+        if (isWrong) mini.classList.add("wrong");
+        explain.classList.remove("open");
+        explain.textContent = "";
+      });
+
+      renderReview();
+    }
+
+    function renderReview() {
+      if (!state.graded) {
+        els.reviewEmpty.hidden = false;
+        els.reviewList.innerHTML = "";
+        return;
+      }
+
+      if (shouldHideResult()) {
+        els.reviewEmpty.hidden = true;
+        els.reviewList.innerHTML = `
+          <div class="review-item">
+            <div class="result-hero">
+              <div>
+                <div class="result-kicker">SUBMITTED</div>
+                <div class="result-score" style="font-size:clamp(34px,6vw,54px);">提出完了</div>
+              </div>
+              <div class="result-badge pass">送信済</div>
+            </div>
+            <div class="small">試験結果は管理用Google Driveへ保存されました。点数・正解・間違えた問題はこの画面には表示しません。</div>
+          </div>
+        `;
+        return;
+      }
+
+      const score = getScore();
+      const passed = score >= PASS_SCORE;
+      const wrongText = getWrongNumberText();
+      const resultClass = passed ? "pass" : "retry";
+      els.reviewEmpty.hidden = true;
+      els.reviewList.innerHTML = `
+        <div class="review-item">
+          <div class="result-hero">
+            <div>
+              <div class="result-kicker">SCORE</div>
+              <div class="result-score">${score}/20点</div>
+            </div>
+            <div class="result-badge ${resultClass}">${passed ? "合格" : "再受験"}</div>
+          </div>
+          <div class="result-grid">
+            <div class="result-cell"><span>氏名</span><strong>${state.name || "未入力"}</strong></div>
+            <div class="result-cell"><span>実施日</span><strong>${formatDate(state.date)}</strong></div>
+            <div class="result-cell"><span>合格基準</span><strong>${PASS_SCORE}/20点</strong></div>
+          </div>
+          <div class="wrong-box">
+            <span>間違えた問題</span>
+            <strong>${wrongText}</strong>
+          </div>
+          <div class="small" style="margin-top:12px;">正解の選択肢は表示しません。この結果画像を保存してLINEで報告できます。</div>
+        </div>
+      `;
+    }
+
+    function formatDate(value) {
+      if (!value) return "";
+      return value.replaceAll("-", "/");
+    }
+
+    function getResultSummary() {
+      const score = getScore();
+      const passed = score >= PASS_SCORE;
+      return {
+        name: state.name || "未入力",
+        date: formatDate(state.date),
+        score,
+        passed,
+        judgment: passed ? "合格" : "再受験",
+        wrongText: getWrongNumberText(),
+        wrongCompactText: getWrongNumberCompactText()
+      };
+    }
+
+    function ensureGraded() {
+      if (!state.graded) {
+        alert("先に20問すべて回答して採点してください。");
+        return false;
+      }
+      return true;
+    }
+
+    function drawResultImageCanvas() {
+      const result = getResultSummary();
+      const canvas = document.createElement("canvas");
+      canvas.width = 1080;
+      canvas.height = 1350;
+      const ctx = canvas.getContext("2d");
+
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "#c8102e";
+      ctx.fillRect(0, 0, canvas.width, 30);
+
+      ctx.fillStyle = "#c8102e";
+      ctx.font = '700 28px "Hiragino Sans", "Yu Gothic", sans-serif';
+      ctx.fillText("BNI AQUA CHAPTER", 80, 110);
+
+      ctx.fillStyle = "#181818";
+      ctx.font = '700 48px "Hiragino Sans", "Yu Gothic", sans-serif';
+      ctx.fillText("新人メンター卒業試験", 80, 190);
+      ctx.font = '700 64px "Hiragino Sans", "Yu Gothic", sans-serif';
+      ctx.fillText("試験結果", 80, 285);
+
+      ctx.strokeStyle = "#dedede";
+      ctx.lineWidth = 3;
+      ctx.strokeRect(80, 365, 920, 690);
+
+      ctx.fillStyle = "#f7f7f7";
+      ctx.fillRect(83, 368, 914, 165);
+      ctx.fillStyle = "#666666";
+      ctx.font = '700 30px "Hiragino Sans", "Yu Gothic", sans-serif';
+      ctx.fillText("得点", 130, 455);
+      ctx.fillStyle = "#181818";
+      ctx.font = '700 96px "Hiragino Sans", "Yu Gothic", sans-serif';
+      ctx.fillText(`${result.score}/20点`, 360, 475);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(83, 533, 914, 132);
+      ctx.fillStyle = "#666666";
+      ctx.font = '700 28px "Hiragino Sans", "Yu Gothic", sans-serif';
+      ctx.fillText("判定", 130, 615);
+      ctx.fillStyle = result.passed ? "#147a4a" : "#b36b00";
+      ctx.font = '700 54px "Hiragino Sans", "Yu Gothic", sans-serif';
+      ctx.fillText(result.judgment, 360, 625);
+
+      ctx.fillStyle = "#f7f7f7";
+      ctx.fillRect(83, 665, 914, 132);
+      ctx.fillStyle = "#666666";
+      ctx.font = '700 28px "Hiragino Sans", "Yu Gothic", sans-serif';
+      ctx.fillText("氏名", 130, 747);
+      ctx.fillStyle = "#181818";
+      ctx.font = '700 38px "Hiragino Sans", "Yu Gothic", sans-serif';
+      ctx.fillText(result.name, 360, 750);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(83, 797, 914, 135);
+      ctx.fillStyle = "#666666";
+      ctx.font = '700 28px "Hiragino Sans", "Yu Gothic", sans-serif';
+      ctx.fillText("実施日", 130, 880);
+      ctx.fillStyle = "#181818";
+      ctx.font = '700 38px "Hiragino Sans", "Yu Gothic", sans-serif';
+      ctx.fillText(result.date, 360, 880);
+
+      ctx.fillStyle = "#f7f7f7";
+      ctx.fillRect(83, 932, 914, 120);
+      ctx.fillStyle = "#666666";
+      ctx.font = '700 28px "Hiragino Sans", "Yu Gothic", sans-serif';
+      ctx.fillText("間違えた問題", 130, 1005);
+      ctx.fillStyle = result.wrongText === "なし" ? "#147a4a" : "#a51414";
+      ctx.font = '700 34px "Hiragino Sans", "Yu Gothic", sans-serif';
+      wrapCanvasText(ctx, result.wrongCompactText, 360, 1005, 560, 44);
+
+      ctx.fillStyle = "#666666";
+      ctx.font = '400 26px "Hiragino Sans", "Yu Gothic", sans-serif';
+      wrapCanvasText(ctx, "正解の選択肢は表示していません。", 80, 1145, 920, 42);
+
+      ctx.strokeStyle = "#dedede";
+      ctx.beginPath();
+      ctx.moveTo(80, 1225);
+      ctx.lineTo(1000, 1225);
+      ctx.stroke();
+      ctx.fillStyle = "#777777";
+      ctx.font = '400 24px "Hiragino Sans", "Yu Gothic", sans-serif';
+      ctx.fillText(`作成日: ${new Date().toLocaleDateString("ja-JP")}`, 80, 1285);
+      return canvas;
+    }
+
+    function downloadResultImage() {
+      if (!ensureGraded()) return;
+      if (shouldHideResult()) {
+        alert("結果は管理用Google Driveへ保存されています。受講者画面では結果画像を保存できません。");
+        return;
+      }
+      const result = getResultSummary();
+      const canvas = drawResultImageCanvas();
+      const link = document.createElement("a");
+      link.href = canvas.toDataURL("image/png");
+      link.download = `BNI_AQUA_新人メンター卒業試験_結果_${result.name}_${state.date || ""}.png`.replace(/[\\/:*?"<>|]/g, "_");
+      link.click();
+    }
+
+    async function submitResultToDrive() {
+      if (!isDriveSubmitEnabled()) return true;
+      const result = getResultSummary();
+      const imageDataUrl = drawResultImageCanvas().toDataURL("image/png");
+      const payload = {
+        name: state.name || "",
+        examDate: state.date || "",
+        score: result.score,
+        judgment: result.judgment,
+        wrongQuestions: getWrongQuestions().map(q => q.id),
+        answers: state.answers,
+        imageDataUrl
+      };
+
+      await fetch(DRIVE_SUBMIT_ENDPOINT, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      return true;
+    }
+
+    function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
+      let line = "";
+      for (const char of text) {
+        const testLine = line + char;
+        if (ctx.measureText(testLine).width > maxWidth && line) {
+          ctx.fillText(line, x, y);
+          line = char;
+          y += lineHeight;
+        } else {
+          line = testLine;
+        }
+      }
+      if (line) ctx.fillText(line, x, y);
+    }
+
+    async function grade() {
+      const unanswered = questions.filter(q => !state.answers[q.id]);
+      if (unanswered.length > 0) {
+        alert(`未回答が${unanswered.length}問あります。すべて回答してから採点してください。`);
+        document.getElementById(`q${unanswered[0].id}`).scrollIntoView({ block: "center", behavior: "smooth" });
+        return;
+      }
+      state.graded = true;
+      saveState();
+      updateStatus();
+      try {
+        await submitResultToDrive();
+      } catch {
+        alert("結果の保存に失敗しました。通信環境を確認して、もう一度採点してください。");
+        state.graded = false;
+        saveState();
+        updateStatus();
+        return;
+      }
+      updateStatus();
+      document.getElementById("resultSection").scrollIntoView({ block: "start", behavior: "smooth" });
+    }
+
+    function clearAll() {
+      const ok = confirm("回答と採点結果をリセットしますか？");
+      if (!ok) return;
+      state = {
+        name: "",
+        date: new Date().toISOString().slice(0, 10),
+        answers: {},
+        graded: false
+      };
+      saveState();
+      els.name.value = state.name;
+      els.date.value = state.date;
+      renderQuestions();
+      bindQuestionEvents();
+      updateStatus();
+    }
+
+    function showView(name) {
+      document.querySelectorAll(".view").forEach(view => {
+        view.hidden = view.id !== `view-${name}`;
+      });
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.view === name);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function bindQuestionEvents() {
+      document.querySelectorAll('input[type="radio"]').forEach(input => {
+        input.addEventListener("change", event => {
+          const id = Number(event.target.name.replace("q", ""));
+          state.answers[id] = event.target.value;
+          state.graded = false;
+          saveState();
+          updateStatus();
+        });
+      });
+    }
+
+    function bindEvents() {
+      els.name.addEventListener("input", event => {
+        state.name = event.target.value;
+        saveState();
+      });
+      els.date.addEventListener("input", event => {
+        state.date = event.target.value;
+        saveState();
+      });
+      document.getElementById("gradeTop").addEventListener("click", grade);
+      document.getElementById("gradeSide").addEventListener("click", grade);
+      document.getElementById("clearSide").addEventListener("click", clearAll);
+      document.getElementById("downloadImageTop").addEventListener("click", downloadResultImage);
+      document.getElementById("downloadImageSide").addEventListener("click", downloadResultImage);
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.addEventListener("click", () => showView(btn.dataset.view));
+      });
+      els.miniGrid.addEventListener("click", event => {
+        const button = event.target.closest("[data-jump]");
+        if (!button) return;
+        showView("exam");
+        setTimeout(() => document.getElementById(`q${button.dataset.jump}`).scrollIntoView({ block: "center", behavior: "smooth" }), 80);
+      });
+    }
+
+    loadState();
+    renderQuestions();
+    renderMiniGrid();
+    els.name.value = state.name;
+    els.date.value = state.date;
+    bindQuestionEvents();
+    bindEvents();
+    updateStatus();
+  </script>
+</body>
+</html>
